@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bainop/{id} {
+      // Chỉ bạn được xem và xoá. ĐỔI email bên dưới.
+      allow read, delete: if request.auth != null
+        && request.auth.token.email == 'EMAIL_CUA_BAN@gmail.com'
+        && request.auth.token.email_verified == true;
+
+      // Học sinh chỉ được nộp mới, đúng khuôn dữ liệu
+      allow create: if hopLe(request.resource.data);
+    }
+  }
+}
+
+function muc(x, toiDa) { return x is number && x >= 0 && x <= toiDa; }
+
+function hopLe(d) {
+  return d.keys().hasOnly(['hoTen','lop','diem','tong','caiThien','taoLuc'])
+    && d.keys().hasAll(['hoTen','lop','diem','tong','caiThien','taoLuc'])
+    && d.hoTen is string && d.hoTen.size() > 0 && d.hoTen.size() <= 55
+    && d.lop is string && d.lop.size() > 0 && d.lop.size() <= 12
+    && d.diem is list && d.diem.size() == 7
+    && muc(d.diem[0], 1) && muc(d.diem[1], 2) && muc(d.diem[2], 2)
+    && muc(d.diem[3], 2) && muc(d.diem[4], 1) && muc(d.diem[5], 1)
+    && muc(d.diem[6], 1)
+    && d.tong == d.diem[0] + d.diem[1] + d.diem[2] + d.diem[3]
+               + d.diem[4] + d.diem[5] + d.diem[6]
+    && d.caiThien is int && d.caiThien >= 1 && d.caiThien <= 7
+    && d.taoLuc == request.time;
+}

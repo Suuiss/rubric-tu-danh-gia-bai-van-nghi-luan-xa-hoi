@@ -22,13 +22,11 @@ select{font:inherit;padding:7px 9px;color:#20344a;border:1px solid #acd1cb;borde
 footer{align-items:start;flex-wrap:wrap;margin:15px 0 7px;gap:10px}
 .tools{flex-wrap:wrap;gap:9px;justify-content:start}button{font:bold 1rem Arial,sans-serif;border:0;padding:11px 16px;border-radius:7px;cursor:pointer;color:#fff;background:#086761}
 button:hover{background:#114441}#clear{color:#273853;background:#e8eef2}#msg{color:#853800;font-weight:bold}
-.guide{font-size:.91rem;color:#405775;margin-top:15px}#chosen{display:none}.nojs{font-weight:bold}
+.guide{font-size:.91rem;color:#405775;margin-top:15px}.nojs{font-weight:bold}
 @media screen and (max-width:1000px){main{padding:20px 4%}header{flex-wrap:wrap;gap:10px}h1{font-size:1.7rem}.name{display:block}.name label,.name label:first-child{width:100%;margin:8px 0}
 .score{display:flex;gap:11px;align-items:center;font-size:.93rem;padding:9px 14px}output{font-size:1.4rem;margin:0}
 table,tbody,td,th,tr{display:block;width:100%}table{line-height:1.42;font-size:1rem}thead{display:none}tr{margin:18px 0;border:1px solid #adc4c5;border-radius:10px;overflow:hidden}td,th{border:0;border-bottom:1px solid #b6cccc}td:last-child{border:0}td label{padding:12px 14px}td b span{display:inline}td b{display:inline-block;margin:0 .3em 0 0}tbody th small{margin:2px 0 0}footer,.foot,.tools{gap:12px}select{width:100%}input[type=radio]{margin-top:.2em}}
-@page{size:A4 landscape;margin:9mm}
-@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:auto;max-width:none;min-height:0;padding:0}
-body{background:white;font-size:10pt;line-height:1.22}h1{font-size:19.5pt;margin:3pt 0}h2{font-size:10.4pt}.kicker{font-size:8pt}.score{padding:4pt 8pt;border-radius:6pt;min-width:96pt;font-size:9.5pt}output{font-size:16.5pt;margin:2pt 0}.score small{display:none}.name{margin:7pt 0 6pt}.name label{gap:8pt}.name input{font-size:10pt;padding:1pt}table{font-size:8.7pt;line-height:1.12;margin:6pt 0;page-break-inside:avoid}thead th{padding:4pt}tbody th{padding:4pt}tbody th small{margin-top:3pt}td label{padding:2.8pt 3.8pt}td b{margin-bottom:1.4pt}input[type=radio]{height:8pt;width:8pt;border-width:.8pt}input[type=radio]:checked{border-width:1.7pt}#chosen{display:inline-block;color:#192d4a;border-bottom:1px solid #587483;min-width:240pt;min-height:12pt}footer{margin:4pt 0 0}select,.tools,.guide,#msg,.nojs{display:none!important}}
+#send:disabled{opacity:.55;cursor:default}
 </style></head>
 <body><main>
 <header><div><div class="kicker">NGỮ VĂN 11 &nbsp; / &nbsp; BÀI 3 &nbsp; • &nbsp; VIẾT BÀI VĂN NGHỊ LUẬN VỀ MỘT VẤN ĐỀ XÃ HỘI</div>
@@ -36,30 +34,47 @@ body{background:white;font-size:10pt;line-height:1.22}h1{font-size:19.5pt;margin
 <div class="score">Tổng điểm<output id="total" aria-live="polite">…… / 10</output><small id="count">Đã chọn 0/7 tiêu chí</small></div></header>
 <form id="self"><div class="name"><label>Họ và tên <input type="text" name="fullname" maxlength="55" autocomplete="off"></label><label>Lớp <input type="text" name="className" maxlength="12" autocomplete="off" size="12"></label></div>
 <p>Đọc lại toàn bài. Mỗi hàng chọn một mức sát nhất với bài viết của em. Cộng điểm của bảy hàng và chọn một tiêu chí em muốn cải thiện.</p>
-<noscript><p class="nojs">Em có thể in bảng này và tự cộng điểm trên giấy.</p></noscript>
+<noscript><p class="nojs">Em cần bật JavaScript để nộp phiếu.</p></noscript>
 <table aria-label="Bảy tiêu chí đánh giá với năm mức điểm"><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Mức 5</th><th scope="col">Mức 4</th><th scope="col">Mức 3</th><th scope="col">Mức 2</th><th scope="col">Mức 1</th></tr></thead>
 <tbody><tr><th scope="row" id="t1">1. Vấn đề và quan điểm<small>Tối đa 1 điểm</small></th><td><label><input type="radio" name="item1" value="1.0" aria-describedby="t1"><b><span>Mức 5 · </span>1 đ</b> Nêu rõ vì sao cần tôn trọng sự khác biệt và giữ nhất quán quan điểm trong cả bài.</label></td><td><label><input type="radio" name="item1" value="0.75" aria-describedby="t1"><b><span>Mức 4 · </span>0,75 đ</b> Quan điểm rõ, có chỗ chưa bám sát sự cần thiết của việc tôn trọng.</label></td><td><label><input type="radio" name="item1" value="0.5" aria-describedby="t1"><b><span>Mức 3 · </span>0,5 đ</b> Nêu được vấn đề nhưng chủ yếu nói về biểu hiện của sự khác biệt.</label></td><td><label><input type="radio" name="item1" value="0.25" aria-describedby="t1"><b><span>Mức 2 · </span>0,25 đ</b> Nhắc đến sự khác biệt, chưa rõ quan điểm của người viết.</label></td><td><label><input type="radio" name="item1" value="0.0" aria-describedby="t1"><b><span>Mức 1 · </span>0 đ</b> Lạc đề hoặc chưa nêu vấn đề.</label></td></tr><tr><th scope="row" id="t2">2. Bố cục và hệ thống luận điểm<small>Tối đa 2 điểm</small></th><td><label><input type="radio" name="item2" value="2.0" aria-describedby="t2"><b><span>Mức 5 · </span>2 đ</b> Ba phần cân đối. Các luận điểm bổ sung cho nhau, có trình tự và đều hướng về luận đề.</label></td><td><label><input type="radio" name="item2" value="1.5" aria-describedby="t2"><b><span>Mức 4 · </span>1,5 đ</b> Đủ ba phần, luận điểm rõ. Một chỗ chuyển ý hoặc sắp xếp còn bất hợp lí.</label></td><td><label><input type="radio" name="item2" value="1.0" aria-describedby="t2"><b><span>Mức 3 · </span>1 đ</b> Nhận ra bố cục, một số luận điểm còn trùng hoặc chưa nối tiếp nhau.</label></td><td><label><input type="radio" name="item2" value="0.5" aria-describedby="t2"><b><span>Mức 2 · </span>0,5 đ</b> Thiếu phần quan trọng, các ý rời rạc, khó nhận ra luận điểm.</label></td><td><label><input type="radio" name="item2" value="0.0" aria-describedby="t2"><b><span>Mức 1 · </span>0 đ</b> Chưa hình thành bố cục và hệ thống luận điểm.</label></td></tr><tr><th scope="row" id="t3">3. Lí lẽ và lập luận<small>Tối đa 2 điểm</small></th><td><label><input type="radio" name="item3" value="2.0" aria-describedby="t3"><b><span>Mức 5 · </span>2 đ</b> Lí giải thuyết phục vì sao cần tôn trọng sự khác biệt. Từng kết luận đều có căn cứ.</label></td><td><label><input type="radio" name="item3" value="1.5" aria-describedby="t3"><b><span>Mức 4 · </span>1,5 đ</b> Lí lẽ phù hợp, còn một chỗ chuyển từ nguyên nhân đến kết quả quá nhanh.</label></td><td><label><input type="radio" name="item3" value="1.0" aria-describedby="t3"><b><span>Mức 3 · </span>1 đ</b> Có lí giải nhưng vài ý mới dừng ở khẳng định chung.</label></td><td><label><input type="radio" name="item3" value="0.5" aria-describedby="t3"><b><span>Mức 2 · </span>0,5 đ</b> Nêu ý kiến nhiều hơn lí giải, còn suy diễn hoặc tự mâu thuẫn.</label></td><td><label><input type="radio" name="item3" value="0.0" aria-describedby="t3"><b><span>Mức 1 · </span>0 đ</b> Không có lí lẽ liên quan đến vấn đề.</label></td></tr><tr><th scope="row" id="t4">4. Bằng chứng và phân tích<small>Tối đa 2 điểm</small></th><td><label><input type="radio" name="item4" value="2.0" aria-describedby="t4"><b><span>Mức 5 · </span>2 đ</b> Chọn chi tiết cụ thể, đáng tin, làm rõ chi tiết ấy chứng minh cho luận điểm ra sao.</label></td><td><label><input type="radio" name="item4" value="1.5" aria-describedby="t4"><b><span>Mức 4 · </span>1,5 đ</b> Bằng chứng phù hợp, có phân tích, còn một chỗ chưa khai thác hết chi tiết.</label></td><td><label><input type="radio" name="item4" value="1.0" aria-describedby="t4"><b><span>Mức 3 · </span>1 đ</b> Bằng chứng liên quan nhưng chủ yếu kể lại, ít phân tích.</label></td><td><label><input type="radio" name="item4" value="0.5" aria-describedby="t4"><b><span>Mức 2 · </span>0,5 đ</b> Bằng chứng mơ hồ, thiếu căn cứ hoặc khó gắn với luận điểm.</label></td><td><label><input type="radio" name="item4" value="0.0" aria-describedby="t4"><b><span>Mức 1 · </span>0 đ</b> Không có bằng chứng phù hợp.</label></td></tr><tr><th scope="row" id="t5">5. Mở rộng vấn đề<small>Tối đa 1 điểm</small></th><td><label><input type="radio" name="item5" value="1.0" aria-describedby="t5"><b><span>Mức 5 · </span>1 đ</b> Xem xét ý kiến khác, lí giải giới hạn của sự tôn trọng và rút ra cách ứng xử cụ thể.</label></td><td><label><input type="radio" name="item5" value="0.75" aria-describedby="t5"><b><span>Mức 4 · </span>0,75 đ</b> Có trao đổi với ý kiến khác và nêu bài học, một ý còn sơ lược.</label></td><td><label><input type="radio" name="item5" value="0.5" aria-describedby="t5"><b><span>Mức 3 · </span>0,5 đ</b> Có nhắc góc nhìn khác hoặc bài học nhưng chưa lí giải rõ.</label></td><td><label><input type="radio" name="item5" value="0.25" aria-describedby="t5"><b><span>Mức 2 · </span>0,25 đ</b> Chỉ nêu lời khuyên chung, ít gắn với phần bàn luận.</label></td><td><label><input type="radio" name="item5" value="0.0" aria-describedby="t5"><b><span>Mức 1 · </span>0 đ</b> Chưa xem xét thêm khía cạnh nào của vấn đề.</label></td></tr><tr><th scope="row" id="t6">6. Diễn đạt, liên kết và tiếng Việt<small>Tối đa 1 điểm</small></th><td><label><input type="radio" name="item6" value="1.0" aria-describedby="t6"><b><span>Mức 5 · </span>1 đ</b> Câu rõ nghĩa, từ chính xác. Các câu, đoạn gắn kết. Hầu như không mắc lỗi.</label></td><td><label><input type="radio" name="item6" value="0.75" aria-describedby="t6"><b><span>Mức 4 · </span>0,75 đ</b> Diễn đạt rõ, có ít lỗi nhỏ về dùng từ, chính tả hoặc chuyển ý.</label></td><td><label><input type="radio" name="item6" value="0.5" aria-describedby="t6"><b><span>Mức 3 · </span>0,5 đ</b> Có thể hiểu ý chính, còn lặp từ, câu dài hoặc liên kết gượng.</label></td><td><label><input type="radio" name="item6" value="0.25" aria-describedby="t6"><b><span>Mức 2 · </span>0,25 đ</b> Nhiều lỗi dùng từ, đặt câu, chính tả khiến một số ý khó hiểu.</label></td><td><label><input type="radio" name="item6" value="0.0" aria-describedby="t6"><b><span>Mức 1 · </span>0 đ</b> Lỗi diễn đạt thường xuyên khiến người đọc khó nắm ý chính.</label></td></tr><tr><th scope="row" id="t7">7. Sáng tạo và dấu ấn cá nhân<small>Tối đa 1 điểm</small></th><td><label><input type="radio" name="item7" value="1.0" aria-describedby="t7"><b><span>Mức 5 · </span>1 đ</b> Góc nhìn hoặc cách diễn đạt riêng giúp người đọc hiểu sâu thêm vấn đề.</label></td><td><label><input type="radio" name="item7" value="0.75" aria-describedby="t7"><b><span>Mức 4 · </span>0,75 đ</b> Có nhận xét riêng hoặc cách khai thác bằng chứng có sức gợi.</label></td><td><label><input type="radio" name="item7" value="0.5" aria-describedby="t7"><b><span>Mức 3 · </span>0,5 đ</b> Có tiếng nói riêng ở một vài chỗ, chưa phát triển rõ.</label></td><td><label><input type="radio" name="item7" value="0.25" aria-describedby="t7"><b><span>Mức 2 · </span>0,25 đ</b> Cách viết còn theo khuôn, ít thấy suy nghĩ riêng.</label></td><td><label><input type="radio" name="item7" value="0.0" aria-describedby="t7"><b><span>Mức 1 · </span>0 đ</b> Chỉ lặp lại ý có sẵn, chưa có đóng góp cá nhân.</label></td></tr></tbody></table>
-<footer><label class="foot">Tiêu chí em muốn cải thiện <select id="improve"><option value="">Chọn một tiêu chí</option><option value="1">1. Vấn đề và quan điểm</option><option value="2">2. Bố cục và hệ thống luận điểm</option><option value="3">3. Lí lẽ và lập luận</option><option value="4">4. Bằng chứng và phân tích</option><option value="5">5. Mở rộng vấn đề</option><option value="6">6. Diễn đạt, liên kết và tiếng Việt</option><option value="7">7. Sáng tạo và dấu ấn cá nhân</option></select><span id="chosen"></span></label>
-<div class="tools"><button id="print" type="button">In hoặc lưu PDF</button><button id="clear" type="button">Chọn lại</button></div></footer>
+<footer><label class="foot">Tiêu chí em muốn cải thiện <select id="improve"><option value="">Chọn một tiêu chí</option><option value="1">1. Vấn đề và quan điểm</option><option value="2">2. Bố cục và hệ thống luận điểm</option><option value="3">3. Lí lẽ và lập luận</option><option value="4">4. Bằng chứng và phân tích</option><option value="5">5. Mở rộng vấn đề</option><option value="6">6. Diễn đạt, liên kết và tiếng Việt</option><option value="7">7. Sáng tạo và dấu ấn cá nhân</option></select></label>
+<div class="tools"><button id="send" type="submit">Nộp phiếu</button><button id="clear" type="button">Chọn lại</button></div></footer>
 <div id="msg" role="status"></div>
-<p class="guide">Phiếu tự cộng điểm khi em chọn đủ bảy hàng. Chọn “In hoặc lưu PDF” rồi lưu thành PDF để nộp kèm bài viết trên Padlet. Hãy lưu trước khi đóng trang. Phiếu hoạt động ngoại tuyến và không gửi dữ liệu đi.</p>
+<p class="guide">Chọn đủ bảy hàng và một tiêu chí muốn cải thiện, rồi bấm “Nộp phiếu”. Họ tên, lớp và điểm của em sẽ được gửi cho giáo viên.</p>
 </form></main>
-<script>
-const el=s=>document.querySelector(s),form=el('#self'),imp=el('#improve');
+<script type="module">
+import {db} from './firebase-config.js';
+import {collection,addDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const el=s=>document.querySelector(s),form=el('#self'),imp=el('#improve'),send=el('#send'),msg=el('#msg');
+const picked=()=>Array.from(form.querySelectorAll('input[type=radio]:checked'));
+let busy=false;
 function update(){
-const picked=Array.from(document.querySelectorAll('input[type=radio]:checked'));
-const value=picked.reduce((a,b)=>a+Number(b.value),0);
-el('#count').textContent='Đã chọn '+picked.length+'/7 tiêu chí';
-el('#total').textContent=(picked.length===7?value.toLocaleString('vi-VN',{maximumFractionDigits:2}):'……')+' / 10';
-el('#chosen').textContent=imp.value?imp.options[imp.selectedIndex].textContent:'';
-el('#msg').textContent='';
-return picked.length;
+  const p=picked(),v=p.reduce((a,b)=>a+Number(b.value),0);
+  el('#count').textContent='Đã chọn '+p.length+'/7 tiêu chí';
+  el('#total').textContent=(p.length===7?v.toLocaleString('vi-VN'):'……')+' / 10';
+  msg.textContent='';
+  if(!busy){send.disabled=false;send.textContent='Nộp phiếu';}
 }
-form.addEventListener('change',update);window.addEventListener('pageshow',update);
-el('#print').onclick=()=>{
-let n=update();if(n>0&&n<7){el('#msg').textContent='Em còn '+(7-n)+' tiêu chí chưa chọn mức.';return}
-if(n===7&&!imp.value){el('#msg').textContent='Em hãy chọn một tiêu chí muốn cải thiện.';imp.focus();return}
-window.print()};
-el('#clear').onclick=()=>{if(confirm('Xoá các mức đã chọn để tự chấm lại?')){form.querySelectorAll('[type=radio]').forEach(i=>i.checked=false);imp.value='';update()}};
-update()
+form.addEventListener('change',update);form.addEventListener('input',update);
+window.addEventListener('pageshow',update);
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy||send.disabled)return;
+  const hoTen=form.fullname.value.trim(),lop=form.className.value.trim().toUpperCase();
+  const diem=picked().map(i=>Number(i.value));
+  if(!hoTen||!lop){msg.textContent='Em hãy điền họ tên và lớp.';(hoTen?form.className:form.fullname).focus();return;}
+  if(diem.length<7){msg.textContent='Em còn '+(7-diem.length)+' tiêu chí chưa chọn mức.';return;}
+  if(!imp.value){msg.textContent='Em hãy chọn một tiêu chí muốn cải thiện.';imp.focus();return;}
+  busy=true;send.disabled=true;send.textContent='Đang nộp…';
+  try{
+    await addDoc(collection(db,'bainop'),{hoTen,lop,diem,tong:diem.reduce((a,b)=>a+b,0),caiThien:Number(imp.value),taoLuc:serverTimestamp()});
+    send.textContent='Đã nộp';msg.textContent='Đã nộp phiếu thành công.';
+  }catch(err){
+    console.error(err);send.disabled=false;send.textContent='Nộp phiếu';
+    msg.textContent='Chưa nộp được. Em kiểm tra mạng rồi bấm nộp lại.';
+  }
+  busy=false;
+});
+el('#clear').onclick=()=>{if(confirm('Xoá các mức đã chọn để tự chấm lại?')){form.querySelectorAll('[type=radio]').forEach(i=>i.checked=false);imp.value='';update();}};
+update();
 </script></body></html>

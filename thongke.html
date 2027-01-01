@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Thống kê phiếu tự đánh giá</title>
+<style>
+body{margin:0;padding:24px 4%;font:16px/1.4 Arial,sans-serif;color:#152e44;background:#fff}
+h1{font:bold 1.8rem Georgia,serif}
+button,select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #acd1cb;background:#fff;cursor:pointer}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid #adc4c5;padding:7px 9px;text-align:left}
+th{background:#07645e;color:#fff}
+</style></head><body>
+<h1>Thống kê phiếu tự đánh giá, Bài 3</h1>
+<button id="login">Đăng nhập bằng Google</button>
+<p id="msg" role="status"></p>
+<main id="app" hidden>
+  <label>Lớp <select id="lop"></select></label>
+  <button id="logout">Đăng xuất</button>
+  <p id="sum"></p>
+  <div class="scroll"><table id="crit"></table></div>
+  <div class="scroll"><table id="list"></table></div>
+</main>
+<script type="module">
+import {app,db} from './firebase-config.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {collection,query,orderBy,onSnapshot,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const $=id=>document.getElementById(id),auth=getAuth(app);
+const ten=['Vấn đề và quan điểm','Bố cục và luận điểm','Lí lẽ và lập luận','Bằng chứng và phân tích','Mở rộng vấn đề','Diễn đạt và tiếng Việt','Sáng tạo'];
+const toiDa=[1,2,2,2,1,1,1];
+const so=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:2});
+let rows=[],stop=null;
+
+function table(el,head,body){
+  el.replaceChildren();
+  [head,...body].forEach((r,i)=>{
+    const tr=el.insertRow();
+    r.forEach(v=>{
+      const c=document.createElement(i?'td':'th');
+      v instanceof Node?c.append(v):c.textContent=v; // không chèn HTML từ dữ liệu học sinh
+      tr.append(c);
+    });
+  });
+}
+function render(){
+  const chon=$('lop').value;
+  $('lop').replaceChildren(new Option('Tất cả',''),...[...new Set(rows.map(r=>r.lop))].sort().map(l=>new Option(l,l)));
+  $('lop').value=chon; if($('lop').selectedIndex<0)$('lop').value='';
+  const ds=rows.filter(r=>!$('lop').value||r.lop===$('lop').value),n=ds.length;
+  const tb=f=>n?so(ds.reduce((a,r)=>a+f(r),0)/n):'–';
+  $('sum').textContent=`${n} phiếu, điểm trung bình ${tb(r=>r.tong)} / 10`;
+  table($('crit'),['Tiêu chí','Điểm TB','Tối đa','Số em muốn cải thiện'],
+    ten.map((t,i)=>[t,tb(r=>r.diem[i]),toiDa[i],ds.filter(r=>r.caiThien===i+1).length]));
+  table($('list'),['Thời gian','Họ tên','Lớp',...toiDa.map((_,i)=>'TC'+(i+1)),'Tổng','Muốn cải thiện',''],
+    ds.map(r=>{
+      const b=document.createElement('button');b.textContent='Xoá';
+      b.onclick=()=>{if(confirm('Xoá phiếu của '+r.hoTen+'?'))deleteDoc(doc(db,'bainop',r.id)).catch(e=>$('msg').textContent='Không xoá được: '+e.code);};
+      return [r.taoLuc?.toDate().toLocaleString('vi-VN')??'',r.hoTen,r.lop,...r.diem.map(so),so(r.tong),ten[r.caiThien-1],b];
+    }));
+}
+$('lop').onchange=render;
+$('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('msg').textContent='Đăng nhập lỗi: '+e.code);
+$('logout').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+  stop?.();stop=null;rows=[];$('app').hidden=true;$('login').hidden=!!user;$('msg').textContent='';
+  if(!user)return;
+  stop=onSnapshot(query(collection(db,'bainop'),orderBy('taoLuc','desc')),
+    s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));$('app').hidden=false;render();},
+    e=>{$('msg').textContent=e.code==='permission-denied'?'Tài khoản này không được phép xem.':'Lỗi tải dữ liệu: '+e.code;$('login').hidden=false;});
+});
+</script></body></html>
