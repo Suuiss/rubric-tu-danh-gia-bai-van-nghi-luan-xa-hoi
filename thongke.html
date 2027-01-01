@@ -1,16 +1,5 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-fetch(location.href, {cache: 'no-cache'}).then(r => {
-  const moi = r.headers.get('last-modified');
-  if (!r.ok || !moi) return;
-  if (new Date(moi) - new Date(document.lastModified) > 1000
-      && sessionStorage.getItem('banMoi') !== moi) {
-    sessionStorage.setItem('banMoi', moi);
-    location.reload();
-  }
-}).catch(() => {});
-</script>
 <title>Thống kê tự đánh giá • Ngữ văn 11 • Bài 3</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +28,7 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(600px,94vw)}dialog::ba
 <p id="state" role="status">Đang tải dữ liệu…</p>
 <div id="app" hidden>
 <div class="cards" id="cards"></div>
-<section><h2>Phân bố điểm</h2><p id="mid"></p><div class="cols" id="dist"></div><small>Trục ngang: điểm (làm tròn đến số nguyên gần nhất). Số trên cột: số học sinh.</small></section>
+<section><h2>Phân bố điểm</h2><p id="mid"></p><div class="wrap"><div class="cols" id="dist" style="min-width:1200px;gap:3px"></div></div><small>Trục ngang: điểm từ 0 đến 10, bước 0,25. Số trên cột: số học sinh. Vuốt ngang để xem hết.</small></section>
 <section><h2>Theo 7 tiêu chí</h2><p>Làm tốt: điểm trung bình đạt từ 75% điểm tối đa. Cần chú ý: dưới 50%.</p><div id="crits"></div></section>
 <section><h2>Tiêu chí muốn cải thiện</h2><p id="extreme"></p><div class="flex"><div class="donut" id="donut" role="img" aria-label="Tỷ lệ tiêu chí muốn cải thiện"></div><div class="legend" id="legend"></div></div></section>
 <section><h2>Danh sách học sinh</h2><div class="filters">
@@ -66,8 +55,8 @@ function draw(){
   const s=data.map(d=>d.tong).sort((a,b)=>a-b),avg=sum(s)/n,med=(s[(n-1)>>1]+s[n>>1])/2;
   $('cards').innerHTML=[['Số phiếu đã nộp',n],['Điểm trung bình',f(avg)],['Điểm cao nhất',f(s[n-1])],['Điểm thấp nhất',f(s[0])]].map(([a,b])=>`<div class="card">${a}<b>${b}</b></div>`).join('');
   $('mid').textContent=`Điểm trung bình: ${f(avg)}. Điểm trung vị: ${f(med)}.`;
-  const bins=Array(11).fill(0);s.forEach(v=>bins[Math.round(v)]++);const top=Math.max(...bins);
-  $('dist').innerHTML=bins.map((c,i)=>`<div class="col">${c}<i style="height:${c/top*80}%"></i>${i}</div>`).join('');
+  const bins=Array(41).fill(0);s.forEach(v=>bins[Math.round(v*4)]++);const top=Math.max(...bins);
+  $('dist').innerHTML=bins.map((c,i)=>`<div class="col">${c}<i style="height:${c/top*75}%"></i><small>${f(i/4)}</small></div>`).join('');
   $('crits').innerHTML=T.map((t,i)=>{
     const a=sum(data.map(d=>d.diem[i]))/n,r=a/MAX[i],k=[0,0,0,0,0];data.forEach(d=>k[level(d.diem[i],i)-1]++);
     return `<div class="crit"><span class="tag" style="color:${r>=.75?LV[4]:r<.5?LV[0]:'#8a6400'}">${r>=.75?'Làm tốt':r<.5?'Cần chú ý':'Tạm ổn'}</span><b>${i+1}. ${t}</b><br>Trung bình ${f(a)} / ${MAX[i]} điểm (${f(r*100)}%)
