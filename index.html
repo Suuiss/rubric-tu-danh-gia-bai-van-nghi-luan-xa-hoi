@@ -1,5 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+fetch(location.href, {cache: 'no-cache'}).then(r => {
+  const moi = r.headers.get('last-modified');
+  if (!r.ok || !moi) return;
+  if (new Date(moi) - new Date(document.lastModified) > 1000
+      && sessionStorage.getItem('banMoi') !== moi) {
+    sessionStorage.setItem('banMoi', moi);
+    location.reload();
+  }
+}).catch(() => {});
+</script>
 <title>Rubric tự đánh giá bài văn • Ngữ văn 11 • Bài 3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f6f6;color:#152e44;font:16px/1.4 Arial,"Liberation Sans",sans-serif}
