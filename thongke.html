@@ -1,70 +1,90 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Thống kê phiếu tự đánh giá</title>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thống kê tự đánh giá • Ngữ văn 11 • Bài 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:24px 4%;font:16px/1.4 Arial,sans-serif;color:#152e44;background:#fff}
-h1{font:bold 1.8rem Georgia,serif}
-button,select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #acd1cb;background:#fff;cursor:pointer}
-.scroll{overflow-x:auto;margin:16px 0}
-table{border-collapse:collapse;width:100%;font-size:.93rem}
-th,td{border:1px solid #adc4c5;padding:7px 9px;text-align:left}
-th{background:#07645e;color:#fff}
-</style></head><body>
-<h1>Thống kê phiếu tự đánh giá, Bài 3</h1>
-<button id="login">Đăng nhập bằng Google</button>
-<p id="msg" role="status"></p>
-<main id="app" hidden>
-  <label>Lớp <select id="lop"></select></label>
-  <button id="logout">Đăng xuất</button>
-  <p id="sum"></p>
-  <div class="scroll"><table id="crit"></table></div>
-  <div class="scroll"><table id="list"></table></div>
+*{box-sizing:border-box}body{margin:0;background:#e9eff0;color:#152e44;font:15px/1.5 "Be Vietnam Pro",Arial,sans-serif}
+main{max-width:1150px;margin:auto;padding:24px 16px}
+header{background:#0d4745;color:#fff;border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;margin:0}header a{color:#ffd779;font-weight:600}
+section{background:#fff;border-radius:16px;padding:22px;margin-top:18px}h2{margin-bottom:14px;font-size:1.3rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px}
+.card{background:#fff;border-radius:14px;padding:16px;border-top:5px solid #e3a92f}.card b{display:block;font-size:2rem}
+.cols{display:flex;align-items:flex-end;gap:6px;height:220px}.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.col i{background:#0b766e;border-radius:5px 5px 0 0}
+.crit{padding:14px 0;border-top:1px solid #dce6e7}.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:.82rem;text-align:center}.lv span{border-top:4px solid}
+.tag{float:right;font-weight:600}
+.flex{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.donut{width:200px;height:200px;border-radius:50%;display:grid;place-items:center}.donut::after{content:"";width:118px;height:118px;border-radius:50%;background:#fff}
+.legend{flex:1;min-width:260px}.row{margin:7px 0}.row u{display:block;height:7px;border-radius:4px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+input,select,button{font:inherit;padding:8px 10px;border:1px solid #adc4c5;border-radius:8px;background:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce6e7}th{background:#e1f5f0}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fff6dc}td button{border:0;background:none;padding:0;color:#07645e;font-weight:600;cursor:pointer;text-decoration:underline}
+dialog{border:0;border-radius:16px;padding:22px;width:min(600px,94vw)}dialog::backdrop{background:#0008}
+</style></head><body><main>
+<header><div><h1>Thống kê tự đánh giá bài văn</h1>Ngữ văn 11, Bài 3</div><a href="index.html">Về trang chấm</a></header>
+<p id="state" role="status">Đang tải dữ liệu…</p>
+<div id="app" hidden>
+<div class="cards" id="cards"></div>
+<section><h2>Phân bố điểm</h2><p id="mid"></p><div class="cols" id="dist"></div><small>Trục ngang: điểm (làm tròn đến số nguyên gần nhất). Số trên cột: số học sinh.</small></section>
+<section><h2>Theo 7 tiêu chí</h2><p>Làm tốt: điểm trung bình đạt từ 75% điểm tối đa. Cần chú ý: dưới 50%.</p><div id="crits"></div></section>
+<section><h2>Tiêu chí muốn cải thiện</h2><p id="extreme"></p><div class="flex"><div class="donut" id="donut" role="img" aria-label="Tỷ lệ tiêu chí muốn cải thiện"></div><div class="legend" id="legend"></div></div></section>
+<section><h2>Danh sách học sinh</h2><div class="filters">
+<input id="q" type="search" placeholder="Tìm theo họ tên" aria-label="Tìm theo họ tên"><select id="cls" aria-label="Lọc theo lớp"></select><select id="imp" aria-label="Lọc theo tiêu chí"></select>
+<select id="sort" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="name">Tên A–Z</option><option value="hi">Điểm cao đến thấp</option><option value="lo">Điểm thấp đến cao</option></select></div>
+<div class="wrap"><table><thead><tr><th>Họ tên</th><th>Lớp</th><th>Điểm</th><th>Muốn cải thiện</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<dialog id="dlg"><div id="detail"></div><form method="dialog"><button>Đóng</button></form></dialog>
 </main>
 <script type="module">
-import {app,db} from './firebase-config.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import {collection,query,orderBy,onSnapshot,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-const $=id=>document.getElementById(id),auth=getAuth(app);
-const ten=['Vấn đề và quan điểm','Bố cục và luận điểm','Lí lẽ và lập luận','Bằng chứng và phân tích','Mở rộng vấn đề','Diễn đạt và tiếng Việt','Sáng tạo'];
-const toiDa=[1,2,2,2,1,1,1];
-const so=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:2});
-let rows=[],stop=null;
+import {db} from './firebase-config.js';
+import {collection,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const T=['Vấn đề và quan điểm','Bố cục và hệ thống luận điểm','Lí lẽ và lập luận','Bằng chứng và phân tích','Mở rộng vấn đề','Diễn đạt, liên kết và tiếng Việt','Sáng tạo và dấu ấn cá nhân'];
+const MAX=[1,2,2,2,1,1,1],LV=['#c0452f','#e07b39','#e3b52f','#5aa469','#0b766e'],C=['#0b766e','#e3a92f','#c0452f','#4768a8','#7a55a8','#5aa469','#687b88'];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2}),sum=a=>a.reduce((x,y)=>x+y,0),level=(v,i)=>Math.round(v/MAX[i]*4)+1;
+let data=[];
+const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+$('imp').innerHTML=opt('','Mọi tiêu chí')+T.map((t,i)=>opt(i+1,t)).join('');
 
-function table(el,head,body){
-  el.replaceChildren();
-  [head,...body].forEach((r,i)=>{
-    const tr=el.insertRow();
-    r.forEach(v=>{
-      const c=document.createElement(i?'td':'th');
-      v instanceof Node?c.append(v):c.textContent=v; // không chèn HTML từ dữ liệu học sinh
-      tr.append(c);
-    });
-  });
+function draw(){
+  const n=data.length;$('app').hidden=!n;$('state').textContent=n?'':'Chưa có phiếu nào. Số liệu sẽ hiện khi học sinh lưu phiếu đầu tiên.';
+  if(!n)return;
+  const s=data.map(d=>d.tong).sort((a,b)=>a-b),avg=sum(s)/n,med=(s[(n-1)>>1]+s[n>>1])/2;
+  $('cards').innerHTML=[['Số phiếu đã nộp',n],['Điểm trung bình',f(avg)],['Điểm cao nhất',f(s[n-1])],['Điểm thấp nhất',f(s[0])]].map(([a,b])=>`<div class="card">${a}<b>${b}</b></div>`).join('');
+  $('mid').textContent=`Điểm trung bình: ${f(avg)}. Điểm trung vị: ${f(med)}.`;
+  const bins=Array(11).fill(0);s.forEach(v=>bins[Math.round(v)]++);const top=Math.max(...bins);
+  $('dist').innerHTML=bins.map((c,i)=>`<div class="col">${c}<i style="height:${c/top*80}%"></i>${i}</div>`).join('');
+  $('crits').innerHTML=T.map((t,i)=>{
+    const a=sum(data.map(d=>d.diem[i]))/n,r=a/MAX[i],k=[0,0,0,0,0];data.forEach(d=>k[level(d.diem[i],i)-1]++);
+    return `<div class="crit"><span class="tag" style="color:${r>=.75?LV[4]:r<.5?LV[0]:'#8a6400'}">${r>=.75?'Làm tốt':r<.5?'Cần chú ý':'Tạm ổn'}</span><b>${i+1}. ${t}</b><br>Trung bình ${f(a)} / ${MAX[i]} điểm (${f(r*100)}%)
+    <div class="stack">${k.map((c,j)=>`<i style="width:${c/n*100}%;background:${LV[j]}"></i>`).join('')}</div>
+    <div class="lv">${k.map((c,j)=>`<span style="border-color:${LV[j]}">Mức ${j+1}<br>${c} HS, ${f(c/n*100)}%</span>`).join('')}</div></div>`}).join('');
+  const k=T.map((_,i)=>data.filter(d=>d.caiThien===i+1).length),hi=Math.max(...k),lo=Math.min(...k);
+  const names=v=>T.filter((_,i)=>k[i]===v).join('; ');
+  $('extreme').textContent=hi===lo?'Các tiêu chí đang được chọn bằng nhau.':`Chọn nhiều nhất (${hi}): ${names(hi)}. Chọn ít nhất (${lo}): ${names(lo)}.`;
+  let acc=0;$('donut').style.background=`conic-gradient(${k.map((c,i)=>`${C[i]} ${acc/n*100}% ${(acc+=c)/n*100}%`).join()})`;
+  $('legend').innerHTML=k.map((c,i)=>`<div class="row"><span class="dot" style="background:${C[i]}"></span>${T[i]}: <b>${c} HS (${f(c/n*100)}%)</b><u style="width:${c/n*100}%;background:${C[i]}"></u></div>`).join('');
+  const cur=$('cls').value;$('cls').innerHTML=opt('','Mọi lớp')+[...new Set(data.map(d=>d.lop))].sort().map(l=>opt(l,l)).join('');$('cls').value=cur;
+  list();
 }
-function render(){
-  const chon=$('lop').value;
-  $('lop').replaceChildren(new Option('Tất cả',''),...[...new Set(rows.map(r=>r.lop))].sort().map(l=>new Option(l,l)));
-  $('lop').value=chon; if($('lop').selectedIndex<0)$('lop').value='';
-  const ds=rows.filter(r=>!$('lop').value||r.lop===$('lop').value),n=ds.length;
-  const tb=f=>n?so(ds.reduce((a,r)=>a+f(r),0)/n):'–';
-  $('sum').textContent=`${n} phiếu, điểm trung bình ${tb(r=>r.tong)} / 10`;
-  table($('crit'),['Tiêu chí','Điểm TB','Tối đa','Số em muốn cải thiện'],
-    ten.map((t,i)=>[t,tb(r=>r.diem[i]),toiDa[i],ds.filter(r=>r.caiThien===i+1).length]));
-  table($('list'),['Thời gian','Họ tên','Lớp',...toiDa.map((_,i)=>'TC'+(i+1)),'Tổng','Muốn cải thiện',''],
-    ds.map(r=>{
-      const b=document.createElement('button');b.textContent='Xoá';
-      b.onclick=()=>{if(confirm('Xoá phiếu của '+r.hoTen+'?'))deleteDoc(doc(db,'bainop',r.id)).catch(e=>$('msg').textContent='Không xoá được: '+e.code);};
-      return [r.taoLuc?.toDate().toLocaleString('vi-VN')??'',r.hoTen,r.lop,...r.diem.map(so),so(r.tong),ten[r.caiThien-1],b];
-    }));
+function list(){
+  const q=$('q').value.trim().toLocaleLowerCase('vi'),l=$('cls').value,m=+$('imp').value,o=$('sort').value;
+  const given=d=>d.hoTen.trim().split(/\s+/).pop();
+  const r=data.filter(d=>d.hoTen.toLocaleLowerCase('vi').includes(q)&&(!l||d.lop===l)&&(!m||d.caiThien===m))
+   .sort((a,b)=>o==='name'?given(a).localeCompare(given(b),'vi')||a.hoTen.localeCompare(b.hoTen,'vi'):o==='hi'?b.tong-a.tong:o==='lo'?a.tong-b.tong:b.time-a.time);
+  $('rows').innerHTML=r.map(d=>`<tr data-id="${d.id}"><td><button>${esc(d.hoTen)}</button></td><td>${esc(d.lop)}</td><td>${f(d.tong)}</td><td>${T[d.caiThien-1]}</td></tr>`).join('')||'<tr><td colspan="4">Không có học sinh phù hợp với bộ lọc.</td></tr>';
 }
-$('lop').onchange=render;
-$('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$('msg').textContent='Đăng nhập lỗi: '+e.code);
-$('logout').onclick=()=>signOut(auth);
-onAuthStateChanged(auth,user=>{
-  stop?.();stop=null;rows=[];$('app').hidden=true;$('login').hidden=!!user;$('msg').textContent='';
-  if(!user)return;
-  stop=onSnapshot(query(collection(db,'bainop'),orderBy('taoLuc','desc')),
-    s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));$('app').hidden=false;render();},
-    e=>{$('msg').textContent=e.code==='permission-denied'?'Tài khoản này không được phép xem.':'Lỗi tải dữ liệu: '+e.code;$('login').hidden=false;});
-});
+['q','cls','imp','sort'].forEach(i=>$(i).addEventListener('input',list));
+$('rows').onclick=e=>{
+  const d=data.find(x=>x.id===e.target.closest('tr')?.dataset.id);if(!d)return;
+  $('detail').innerHTML=`<h2>${esc(d.hoTen)}, lớp ${esc(d.lop)}</h2><p>Tổng điểm: <b>${f(d.tong)} / 10</b></p><table><tr><th>Tiêu chí</th><th>Điểm</th><th>Mức</th></tr>${d.diem.map((v,i)=>`<tr><td>${i+1}. ${T[i]}</td><td>${f(v)} / ${MAX[i]}</td><td>Mức ${level(v,i)}</td></tr>`).join('')}</table><p>Muốn cải thiện: <b>${T[d.caiThien-1]}</b></p>`;
+  $('dlg').showModal();
+};
+onSnapshot(collection(db,'bainop'),snap=>{
+  data=snap.docs.map(x=>({id:x.id,...x.data(),time:x.data().taoLuc?.toMillis()||Date.now()})).filter(d=>d.diem?.length===7&&d.diem.every((v,i)=>v>=0&&v<=MAX[i])&&d.tong>=0&&d.tong<=10&&T[d.caiThien-1]&&d.hoTen&&d.lop);
+  draw();
+},e=>{console.error(e);$('state').textContent='Không tải được dữ liệu. Kiểm tra firebase-config.js và Rules của Firestore.';});
 </script></body></html>
